@@ -881,29 +881,120 @@
 // }
 
 //handlind rejection with await keyword using try and catch
-h1=document.querySelector("h1");
-function changeColor(color,delay){
-    return new Promise((resolve,reject)=>{
-        setTimeout(()=>{
-            let num = Math.floor(Math.random()*5)+1;
-            if(num>3){
-                reject("promise rejected");
-            }
-            h1.style.color=color;
-            console.log(`color changed to ${color}!`);
-            resolve("color changed!");
-        },delay);
-    });
-}
-async function demo(){
-    try{
-        await changeColor("red",1000);
-        await changeColor("orange",1000);
-        await changeColor("green",1000);
-        await changeColor("blue",1000);
-    } catch(err){
-        console.log("error caught");
-        console.log(err);
-    }
+// h1=document.querySelector("h1");
+// function changeColor(color,delay){
+//     return new Promise((resolve,reject)=>{
+//         setTimeout(()=>{
+//             let num = Math.floor(Math.random()*5)+1;
+//             if(num>3){
+//                 reject("promise rejected");
+//             }
+//             h1.style.color=color;
+//             console.log(`color changed to ${color}!`);
+//             resolve("color changed!");
+//         },delay);
+//     });
+// }
+// async function demo(){
+//     try{
+//         await changeColor("red",1000);
+//         await changeColor("orange",1000);
+//         await changeColor("green",1000);
+//         await changeColor("blue",1000);
+//     } catch(err){
+//         console.log("error caught");
+//         console.log(err);
+//     }
     
-}
+// }
+
+// first url request using js
+// let url = "https://catfact.ninja/fact";
+// fetch(url)
+//     // .then((res)=>{
+//     //     console.log(res);
+//     // })
+//     .then((res)=>{
+//         return res.json();
+//     })
+//     .then((data)=>{
+//         console.log("data1 = ", data.fact);
+//         return fetch(url);
+//     })
+//     .then((res)=>{
+//         return res.json();
+//     })
+//     .then((data2)=>{
+//         console.log("data2 = ", data2.fact);
+//         return fetch(url);
+//     })
+//     .catch((err)=>{
+//         console.log("ERROR - ",err);
+//     });
+// let url = "https://catfact.ninja/fact";
+// async function getFacts(){
+//     try {
+//         let res= await fetch(url);
+//         let data= await res.json();
+//         console.log(data.fact);
+//         let res2= await fetch(url);
+//         let data2= await res2.json();
+//         console.log(data2.fact); 
+
+//     }catch(e){
+//         console.log("error - ", e);
+//     }
+//     console.log("bye");
+// }
+
+//axios 
+// let btn = document.querySelector("#catBtn");
+// let btn2= document.querySelector("#dogBtn");
+// let url = "https://catfact.ninja/fact";
+// let url2="https://dog.ceo/api/breeds/image/random"
+// catBtn.addEventListener("click", async () => {
+//     let fact = await getFacts();
+//     let p = document.querySelector("#result");
+//     p.innerText = fact;
+// });
+
+// dogBtn.addEventListener("click", async () => {
+//     let imgUrl = await getImage();
+//     if (imgUrl) {
+//         let img = document.querySelector("#dogImage");
+//         img.src = imgUrl;
+//     }
+// });
+// async function getFacts(){
+//     try {
+//         let res= await axios.get(url);
+//         return res.data.fact;
+//     }catch(e){
+//         console.log("ERROR - ",e);
+//         return "NO FACT FOUND";
+//     }
+// }
+
+// async function getImage(){
+//     try {
+//         let res = await axios.get(url2);
+//         return res.data.message; 
+//     } catch (e) {
+//         console.log("ERROR - ", e);
+//         return null;
+//     }
+// }
+
+// sending header with api request
+
+// const url = "https://icanhazdadjoke.com/";
+// async function getJokes(){
+//     try{
+//         const config = {headers:{ Accept: "application/json"}};
+//         let res= await axios.get(url,config);
+//         console.log(res.data);
+//     } catch(err){
+//         console.log(err);
+//     }
+// }
+
